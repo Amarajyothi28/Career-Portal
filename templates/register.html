@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Register - {{ role|capitalize }}{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <h2>{{ role|capitalize }} Register</h2>
+    <form method="POST" action="{{ url_for('register', role=role) }}" novalidate>
+        <label for="username">Username *</label>
+        <input type="text" name="username" id="username" required autofocus />
+        <label for="password">Password *</label>
+        <input type="password" name="password" id="password" required />
+        {% if role=='student' %}
+            <label for="full_name">Full Name</label>
+            <input type="text" name="full_name" id="full_name" />
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" />
+        {% elif role=='company' %}
+            <label for="company_name">Company Name</label>
+            <input type="text" name="company_name" id="company_name" />
+        {% elif role=='institution' %}
+            <label for="institution_name">Institution Name</label>
+            <input type="text" name="institution_name" id="institution_name" />
+        {% endif %}
+        <button type="submit" class="btn-primary">Register</button>
+    </form>
+    <p>Already have an account? <a href="{{ url_for('login', role=role) }}">Login here</a>.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Students - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+    <h1>Student Management</h1>
+    <p>View and monitor students associated with your institution.</p>
+</div>
+
+<div class="dashboard-section">
+    <h2>🔎 Filter Students</h2>
+
+    <form method="GET">
+
+        <label for="branch">
+            <strong>Branch:</strong>
+        </label>
+
+        <select name="branch" id="branch">
+            <option value="">All Branches</option>
+
+            {% for branch in branches %}
+                <option value="{{ branch }}">
+                    {{ branch }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label for="year">
+            <strong>Year:</strong>
+        </label>
+
+        <select name="year" id="year">
+            <option value="">All Years</option>
+
+            {% for year in years %}
+                <option value="{{ year }}">
+                    {{ year }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <button type="submit" class="btn-primary">
+            Search
+        </button>
+
+    </form>
+</div>
+
+
+<div class="dashboard-section">
+
+    <h2>👨‍🎓 Students</h2>
+
+    {% if results %}
+
+        {% for student in results %}
+
+            <div class="dashboard-section">
+
+                <h3>
+                    {{ student.full_name or "Student" }}
+                </h3>
+
+                {% if student.email %}
+                    <p>
+                        <strong>Email:</strong>
+                        {{ student.email }}
+                    </p>
+                {% endif %}
+
+                {% if student.phone %}
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ student.phone }}
+                    </p>
+                {% endif %}
+
+                {% if student.college %}
+                    <p>
+                        <strong>College:</strong>
+                        {{ student.college }}
+                    </p>
+                {% endif %}
+
+                {% if student.branch %}
+                    <p>
+                        <strong>Branch:</strong>
+                        {{ student.branch }}
+                    </p>
+                {% endif %}
+
+                {% if student.year %}
+                    <p>
+                        <strong>Year:</strong>
+                        {{ student.year }}
+                    </p>
+                {% endif %}
+
+                {% if student.career_goal %}
+                    <p>
+                        <strong>Career Goal:</strong>
+                        {{ student.career_goal }}
+                    </p>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            No students found for the selected filters.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

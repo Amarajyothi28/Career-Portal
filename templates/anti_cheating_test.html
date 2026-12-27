@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Anti-Cheating Coding Assessment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .security-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            background: #f1f3f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .timer {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .violations {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 350px;
+            box-sizing: border-box;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            resize: vertical;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        button {
+            display: block;
+            width: 200px;
+            margin: 20px auto 0;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .warning {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔐 Coding Assessment</h1>
+
+    <div class="security-box">
+        <strong>⚠️ Anti-Cheating System Active</strong>
+
+        <p>
+            Copying, pasting, cutting, right-clicking and switching tabs
+            are monitored during this assessment.
+        </p>
+
+        <p class="warning">
+            After 3 violations, the test will be automatically submitted.
+        </p>
+    </div>
+
+    <div class="status">
+
+        <div class="timer">
+            ⏱️ Time:
+            <span id="timer">10:00</span>
+        </div>
+
+        <div class="violations">
+            ⚠️ Violations:
+            <span id="violationCount">0</span>/3
+        </div>
+
+    </div>
+
+
+    <div class="question">
+
+        <h2>Find the Largest Number</h2>
+
+        <p>
+            Write a Python program to find the largest number in a list.
+        </p>
+
+        <p>
+            <strong>Example:</strong>
+        </p>
+
+        <p>
+            Input: [10, 25, 7, 40, 15]
+            <br>
+            Output: 40
+        </p>
+
+    </div>
+
+
+    <form id="codingTestForm"
+          method="POST"
+          action="/submit-test">
+
+        <textarea
+            id="codeEditor"
+            name="code"
+            placeholder="Write your Python code here..."
+            spellcheck="false"
+            autocomplete="off"></textarea>
+
+        <button type="submit">
+            Submit Test
+        </button>
+
+    </form>
+
+</div>
+
+
+<script>
+
+    // ==============================
+    // ANTI-CHEATING SETTINGS
+    // ==============================
+
+    let violations = 0;
+
+    const MAX_VIOLATIONS = 3;
+
+    let testSubmitted = false;
+
+
+    // ==============================
+    // VIOLATION FUNCTION
+    // ==============================
+
+    function reportViolation(type) {
+
+        if (testSubmitted) {
+            return;
+        }
+
+        violations++;
+
+        document.getElementById("violationCount").textContent =
+            violations;
+
+
+        if (violations < MAX_VIOLATIONS) {
+
+            alert(
+                "⚠️ Anti-Cheating Warning\n\n" +
+                "Violation: " + type +
+                "\n\n" +
+                "Warning " +
+                violations +
+                " of " +
+                MAX_VIOLATIONS
+            );
+
+        }
+
+
+        if (violations >= MAX_VIOLATIONS) {
+
+            alert(
+                "❌ Maximum violations reached.\n\n" +
+                "Your coding test will be submitted automatically."
+            );
+
+            submitTest();
+
+        }
+    }
+
+
+    // ==============================
+    // BLOCK COPY
+    // ==============================
+
+    document.addEventListener("copy", function(event) {
+
+        event.preventDefault();
+
+        reportViolation("Copying code");
+
+    });
+
+
+    // ==============================
+    // BLOCK PASTE
+    // ==============================
+
+    document.addEventListener("paste", function(event) {
+
+        event.preventDefault();
+
+        reportViolation("Pasting code");
+
+    });
+
+
+    // ==============================
+    // BLOCK CUT
+    // ==============================
+
+    document.addEventListener("cut", function(event) {
+
+        event.preventDefault();
+
+        reportViolation("Cutting code");
+
+    });
+
+
+    // ==============================
+    // BLOCK RIGHT CLICK
+    // ==============================
+
+    document.addEventListener("contextmenu", function(event) {
+
+        event.preventDefault();
+
+        reportViolation("Right-click");
+
+    });
+
+
+    // ==============================
+    // KEYBOARD SHORTCUT PROTECTION
+    // ==============================
+
+    document.addEventListener("keydown", function(event) {
+
+        let key = event.key.toLowerCase();
+
+
+        // Ctrl + C
+        if (event.ctrlKey && key === "c") {
+
+            event.preventDefault();
+
+            reportViolation("Ctrl+C Copy");
+
+        }
+
+
+        // Ctrl + V
+        else if (event.ctrlKey && key === "v") {
+
+            event.preventDefault();
+
+            reportViolation("Ctrl+V Paste");
+
+        }
+
+
+        // Ctrl + X
+        else if (event.ctrlKey && key === "x") {
+
+            event.preventDefault();
+
+            reportViolation("Ctrl+X Cut");
+
+        }
+
+
+        // Ctrl + U
+        else if (event.ctrlKey && key === "u") {
+
+            event.preventDefault();
+
+            reportViolation("View Source");
+
+        }
+
+
+        // F12
+        else if (event.key === "F12") {
+
+            event.preventDefault();
+
+            reportViolation("Developer Tools");
+
+        }
+
+
+        // Ctrl + Shift + I
+        else if (
+            event.ctrlKey &&
+            event.shiftKey &&
+            key === "i"
+        ) {
+
+            event.preventDefault();
+
+            reportViolation("Developer Tools");
+
+        }
+
+
+        // Ctrl + Shift + J
+        else if (
+            event.ctrlKey &&
+            event.shiftKey &&
+            key === "j"
+        ) {
+
+            event.preventDefault();
+
+            reportViolation("Developer Console");
+
+        }
+
+    });
+
+
+    // ==============================
+    // TAB SWITCH DETECTION
+    // ==============================
+
+    document.addEventListener(
+        "visibilitychange",
+        function() {
+
+            if (document.hidden) {
+
+                reportViolation("Tab switching");
+
+            }
+
+        }
+    );
+
+
+    // ==============================
+    // WINDOW SWITCH DETECTION
+    // ==============================
+
+    window.addEventListener("blur", function() {
+
+        reportViolation("Leaving assessment window");
+
+    });
+
+
+    // ==============================
+    // TIMER
+    // ==============================
+
+    let timeLeft = 10 * 60;
+
+    const timerElement =
+        document.getElementById("timer");
+
+
+    const timer = setInterval(function() {
+
+        if (testSubmitted) {
+
+            clearInterval(timer);
+
+            return;
+
+        }
+
+
+        let minutes =
+            Math.floor(timeLeft / 60);
+
+        let seconds =
+            timeLeft % 60;
+
+
+        seconds =
+            seconds < 10
+            ? "0" + seconds
+            : seconds;
+
+
+        timerElement.textContent =
+            minutes + ":" + seconds;
+
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            alert(
+                "⏰ Time is over. " +
+                "Your test will be submitted."
+            );
+
+            submitTest();
+
+        }
+
+
+        timeLeft--;
+
+    }, 1000);
+
+
+    // ==============================
+    // SUBMIT TEST
+    // ==============================
+
+    function submitTest() {
+
+        if (testSubmitted) {
+            return;
+        }
+
+        testSubmitted = true;
+
+        clearInterval(timer);
+
+        document.getElementById(
+            "codingTestForm"
+        ).submit();
+
+    }
+
+
+    // ==============================
+    // PREVENT MULTIPLE SUBMISSIONS
+    // ==============================
+
+    document.getElementById(
+        "codingTestForm"
+    ).addEventListener("submit", function() {
+
+        testSubmitted = true;
+
+    });
+
+</script>
+
+</body>
+</html>

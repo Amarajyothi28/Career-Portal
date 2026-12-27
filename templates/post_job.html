@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Post Job - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+    <h1>Post Internship / Job</h1>
+    <p>Create a new opportunity for students.</p>
+
+    <form method="POST">
+
+        <div>
+            <label for="title"><strong>Job / Internship Title</strong></label>
+            <input type="text" id="title" name="title"
+                   placeholder="e.g. Python Developer Intern" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="description"><strong>Description</strong></label>
+            <textarea id="description" name="description"
+                      rows="5"
+                      placeholder="Describe the opportunity..."
+                      required></textarea>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="location"><strong>Location</strong></label>
+            <input type="text" id="location" name="location"
+                   placeholder="e.g. Hyderabad / Remote">
+        </div>
+
+        <br>
+
+        <div>
+            <label for="skills"><strong>Required Skills</strong></label>
+            <input type="text" id="skills" name="skills"
+                   placeholder="e.g. Python, SQL, Java">
+        </div>
+
+        <br>
+
+        <div>
+            <label for="job_type"><strong>Opportunity Type</strong></label>
+            <select id="job_type" name="job_type">
+                <option value="Internship">Internship</option>
+                <option value="Full Time">Full Time</option>
+                <option value="Part Time">Part Time</option>
+            </select>
+        </div>
+
+        <br>
+
+        <button type="submit" class="btn-primary">
+            Post Opportunity
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

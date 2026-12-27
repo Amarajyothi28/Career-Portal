@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}My Jobs - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+    <h1>My Job & Internship Opportunities</h1>
+    <p>View the opportunities posted by your company.</p>
+</div>
+
+{% if jobs %}
+
+    {% for job in jobs %}
+
+        <div class="dashboard-section">
+
+            <h2>{{ job.title }}</h2>
+
+            {% if job.description %}
+                <p>{{ job.description }}</p>
+            {% endif %}
+
+            {% if job.location %}
+                <p>
+                    <strong>📍 Location:</strong>
+                    {{ job.location }}
+                </p>
+            {% endif %}
+
+            {% if job.skills %}
+                <p>
+                    <strong>🛠 Required Skills:</strong>
+                    {{ job.skills }}
+                </p>
+            {% endif %}
+
+            {% if job.job_type %}
+                <p>
+                    <strong>💼 Type:</strong>
+                    {{ job.job_type }}
+                </p>
+            {% endif %}
+
+            {% if job.posted_at %}
+                <p>
+                    <strong>Posted:</strong>
+                    {{ job.posted_at.strftime("%d %B %Y") }}
+                </p>
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="dashboard-section">
+        <h2>No Jobs Posted Yet</h2>
+        <p>
+            You haven't posted any jobs or internships yet.
+            Use <strong>Post Job</strong> to create an opportunity.
+        </p>
+
+        <a href="{{ url_for('post_job') }}" class="btn-primary">
+            Post a Job
+        </a>
+    </div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Learning - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+    <h1>Learning & Courses</h1>
+
+    {% if courses %}
+        {% for course in courses %}
+
+            <div class="dashboard-section">
+
+                <h2>{{ course.title }}</h2>
+
+{% if course.description %}
+    <p>{{ course.description }}</p>
+{% endif %}
+
+{% if course.provider %}
+    <p>
+        <strong>Provider:</strong>
+        {{ course.provider }}
+    </p>
+{% endif %}
+
+{% if course.skills %}
+    <p>
+        <strong>Skills:</strong>
+        {{ course.skills }}
+    </p>
+{% endif %}
+
+{% set enrollment = enrollments.get(course.id) %}
+
+{% if enrollment %}
+    <p>
+        <strong>Progress:</strong>
+        {{ enrollment.progress }}%
+    </p>
+
+    {% if enrollment.completed %}
+        <span class="badge green">Completed</span>
+    {% else %}
+        <span class="badge amber">Enrolled</span>
+    {% endif %}
+
+{% else %}
+    <form method="POST" action="{{ url_for('api_course_enroll', course_id=course.id) }}">
+        <button type="submit" class="btn-primary">
+            Enroll
+        </button>
+    </form>
+{% endif %}
+
+            </div>
+
+        {% endfor %}
+    {% else %}
+        <p>No recommended courses available at the moment.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

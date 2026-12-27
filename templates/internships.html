@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Internships & Opportunities - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+
+    <h1>Internships & Opportunities</h1>
+
+    <p>
+        Explore internship opportunities based on your skills and eligibility.
+    </p>
+
+</div>
+
+
+{% if job_data %}
+
+    {% for item in job_data %}
+
+        <div class="dashboard-section">
+
+            <h2>{{ item.job.title }}</h2>
+
+            {% if item.job.description %}
+                <p>{{ item.job.description }}</p>
+            {% endif %}
+
+            {% if item.job.location %}
+                <p>
+                    <strong>📍 Location:</strong>
+                    {{ item.job.location }}
+                </p>
+            {% endif %}
+
+            {% if item.job.skills %}
+                <p>
+                    <strong>🛠 Skills:</strong>
+                    {{ item.job.skills }}
+                </p>
+            {% endif %}
+
+
+            {% if item.eligible %}
+
+                <p>
+                    <span class="badge green">
+                        ✅ Eligible
+                    </span>
+                </p>
+
+            {% else %}
+
+                <p>
+                    <span class="badge red">
+                        ⚠️ Not Eligible
+                    </span>
+                </p>
+
+                {% if item.reasons %}
+
+                    <p>
+                        <strong>Reason:</strong>
+                    </p>
+
+                    <ul>
+                        {% for reason in item.reasons %}
+                            <li>{{ reason }}</li>
+                        {% endfor %}
+                    </ul>
+
+                {% endif %}
+
+            {% endif %}
+
+
+            {% if item.applied %}
+
+                <span class="badge green">
+                    ✓ Already Applied
+                </span>
+
+            {% else %}
+
+                {% if item.eligible %}
+
+                    <a href="{{ url_for('apply_job', job_id=item.job.id) }}"
+                       class="btn-primary">
+                        Apply Now
+                    </a>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="dashboard-section">
+
+        <h2>No Internship Opportunities</h2>
+
+        <p>
+            There are currently no internship opportunities available.
+        </p>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

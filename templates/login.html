@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Login - {{ role|capitalize }}{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <h2>{{ role|capitalize }} Login</h2>
+    <form method="POST" action="{{ url_for('login', role=role) }}">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" required autofocus />
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required />
+        <button type="submit" class="btn-primary">Login</button>
+    </form>
+    <p>Don't have an account? <a href="{{ url_for('register', role=role) }}">Register here</a>.</p>
+</div>
+{% endblock %}

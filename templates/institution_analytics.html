@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Institution Analytics - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+    <h1>📊 Institution Skill Analytics</h1>
+    <p>
+        Analyze the skill performance of students in your institution.
+    </p>
+</div>
+
+
+<!-- Overall Skill Performance -->
+<div class="dashboard-section">
+
+    <h2>📈 Overall Skill Performance</h2>
+
+    {% if avg_scores %}
+
+        <table class="skill-gap-table">
+
+            <thead>
+                <tr>
+                    <th>Skill</th>
+                    <th>Average Score</th>
+                    <th>Performance</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for skill, score in avg_scores.items() %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ skill }}</strong>
+                    </td>
+
+                    <td>
+                        {{ score }}%
+                    </td>
+
+                    <td>
+
+                        {% if score >= 75 %}
+                            <span class="badge green">
+                                Strong
+                            </span>
+
+                        {% elif score >= 50 %}
+                            <span class="badge amber">
+                                Average
+                            </span>
+
+                        {% else %}
+                            <span class="badge red">
+                                Needs Improvement
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    {% else %}
+
+        <p>No overall skill data available.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Branch-wise Performance -->
+<div class="dashboard-section">
+
+    <h2>🎓 Branch-wise Performance</h2>
+
+    {% if branch_scores %}
+
+        <table class="skill-gap-table">
+
+            <thead>
+                <tr>
+                    <th>Branch</th>
+                    <th>Average Score</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for branch, score in branch_scores.items() %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ branch }}</strong>
+                    </td>
+
+                    <td>
+                        {{ score }}%
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    {% else %}
+
+        <p>No branch-wise analytics available yet.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Insights -->
+<div class="dashboard-section">
+
+    <h2>💡 Insights</h2>
+
+    <p>
+        Use these analytics to identify skill gaps and plan
+        appropriate training or learning programs for students.
+    </p>
+
+</div>
+
+{% endblock %}

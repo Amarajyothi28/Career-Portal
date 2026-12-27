@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Company Dashboard - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+    <h1>Company Dashboard</h1>
+
+    <p>
+        Welcome,
+        <strong>
+            {{ company.company_name or company.full_name or "Company" }}
+        </strong>
+    </p>
+
+    <p>
+        Manage your internship and job opportunities from here.
+    </p>
+</div>
+
+<div class="dashboard-section">
+    <h2>Posted Opportunities</h2>
+
+    {% if jobs %}
+        {% for job in jobs %}
+            <div class="dashboard-section">
+                <h3>{{ job.title }}</h3>
+
+                {% if job.description %}
+                    <p>{{ job.description }}</p>
+                {% endif %}
+
+                {% if job.location %}
+                    <p>
+                        <strong>Location:</strong>
+                        {{ job.location }}
+                    </p>
+                {% endif %}
+
+                {% if job.skills %}
+                    <p>
+                        <strong>Required Skills:</strong>
+                        {{ job.skills }}
+                    </p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No jobs or internships posted yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

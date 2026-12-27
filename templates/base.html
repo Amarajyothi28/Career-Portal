@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Academia-Industry Portal{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}" />
+    {% block css %}{% endblock %}
+</head>
+<body>
+    <div id="app">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h2>SkillBridge</h2>
+            </div>
+            <ul class="nav-links">
+                {% if session['role'] == 'student' %}
+                    <li><a href="{{ url_for('student_dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('student_profile') }}">Profile</a></li>
+                    <li><a href="{{ url_for('skill_test_home') }}">Skill Test</a></li>
+                    <li><a href="{{ url_for('coding_test') }}">💻 Coding Assessment</a></li>
+                    <li><a href="{{ url_for('skill_results') }}">Results</a></li>
+                    <li><a href="{{ url_for('skill_gap_analysis') }}">Skill Gap</a></li>
+                    <li><a href="{{ url_for('ai_guidance') }}">AI Guidance</a></li>
+                    <li><a href="{{ url_for('learning') }}">Learning</a></li>
+                    <li><a href="{{ url_for('resume') }}">Resume</a></li>
+                    <li><a href="{{ url_for('internships') }}">Internships</a></li>
+                {% elif session['role'] == 'company' %}
+                    <li><a href="{{ url_for('company_dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('company_profile') }}">Company Profile</a></li>
+                    <li><a href="{{ url_for('post_job') }}">Post Job</a></li>
+                    <li><a href="{{ url_for('company_students') }}">Students</a></li>
+                    <li><a href="{{ url_for('company_jobs') }}">Jobs</a></li>
+                {% elif session['role'] == 'institution' %}
+                    <li><a href="{{ url_for('institution_dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('institution_students') }}">Students</a></li>
+                    <li><a href="{{ url_for('institution_skill_analytics') }}">Skill Analytics</a></li>
+                    <li><a href="{{ url_for('institution_skill_gaps') }}">Reports</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('logout') }}" class="logout">Logout</a></li>
+            </ul>
+        </nav>
+        <main id="content">
+            <header>
+                <button id="sidebar-toggle">☰</button>
+                <h1>{% block header %}Welcome{% endblock %}</h1>
+                <div class="user-info">
+                    Logged in as <strong>{{ session['username'] }}</strong>
+                </div>
+            </header>
+
+            <section id="main-section">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div id="toast-container">
+                        {% for category, msg in messages %}
+                            <div class="toast {{ category }}">{{ msg }}</div>
+                        {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/global.js') }}"></script>
+    {% block js %}{% endblock %}
+</body>
+</html>

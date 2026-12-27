@@ -1,0 +1,3741 @@
+{% extends "base.html" %}
+
+{% block title %}Coding Assessment - CareerPortal{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================================
+   CODING ASSESSMENT
+   ========================================================= */
+
+.coding-page {
+    max-width: 1450px;
+    margin: 20px auto;
+    padding: 0 10px;
+    color: #111827 !important;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.coding-header {
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.coding-header h1 {
+    color: #111827 !important;
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.coding-header p {
+    color: #4b5563 !important;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   INFO ROW
+   ========================================================= */
+
+.assessment-info {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.info-box {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 14px;
+}
+
+.info-box strong {
+    color: #111827 !important;
+}
+
+#timer {
+    color: #dc2626 !important;
+    font-weight: 700;
+}
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+
+.progress-section {
+    margin-top: 18px;
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.progress-title {
+    font-weight: 700;
+    color: #111827 !important;
+}
+
+.progress-text {
+    color: #4b5563 !important;
+    font-size: 14px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #2563eb;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.coding-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.problem-sidebar {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 18px;
+    position: sticky;
+    top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.problem-sidebar h3 {
+    color: #111827 !important;
+    margin: 0 0 15px;
+    font-size: 20px;
+}
+
+/* Sidebar summary */
+
+.sidebar-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.summary-box {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    padding: 8px 4px;
+    text-align: center;
+}
+
+.summary-number {
+    display: block;
+    color: #111827 !important;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.summary-label {
+    display: block;
+    color: #6b7280 !important;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* Problem list */
+
+.problem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.problem-item {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 11px;
+    cursor: pointer;
+    background: #ffffff !important;
+    color: #111827 !important;
+    transition: all 0.2s ease;
+}
+
+.problem-item:hover {
+    background: #f3f6fb !important;
+    border-color: #93c5fd;
+}
+
+.problem-item.active {
+    border-left: 5px solid #2563eb;
+    background: #eff6ff !important;
+}
+
+.problem-item.solved {
+    border-left: 5px solid #16a34a;
+    background: #f0fdf4 !important;
+}
+
+.problem-item.attempted {
+    border-left: 5px solid #f59e0b;
+}
+
+.problem-number {
+    color: #111827 !important;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-block;
+    max-width: 220px;
+}
+
+.problem-status {
+    float: right;
+    color: #6b7280 !important;
+    font-weight: bold;
+}
+
+.problem-status.solved-status {
+    color: #16a34a !important;
+}
+
+.problem-status.attempted-status {
+    color: #f59e0b !important;
+}
+
+.difficulty {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.easy {
+    color: #15803d !important;
+}
+
+.medium {
+    color: #d97706 !important;
+}
+
+.hard {
+    color: #dc2626 !important;
+}
+
+/* =========================================================
+   LANGUAGE PROGRESS
+   ========================================================= */
+
+.language-progress {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.language-progress h4 {
+    color: #111827 !important;
+    margin: 0 0 10px;
+}
+
+.language-row {
+    margin-bottom: 10px;
+}
+
+.language-row-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.language-name {
+    color: #111827 !important;
+    font-weight: 600;
+}
+
+.language-score {
+    color: #6b7280 !important;
+}
+
+.language-mini-bar {
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.language-mini-fill {
+    height: 100%;
+    width: 0%;
+    background: #2563eb;
+    transition: width 0.3s ease;
+}
+
+/* =========================================================
+   PROBLEM AREA
+   ========================================================= */
+
+.problem-area {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.problem-area h1,
+.problem-area h2,
+.problem-area h3,
+.problem-area h4,
+.problem-area p,
+.problem-area div,
+.problem-area span,
+.problem-area label,
+.problem-area strong {
+    text-shadow: none !important;
+}
+
+.problem-title {
+    color: #111827 !important;
+    font-size: 28px;
+    margin: 0 0 10px;
+    font-weight: 700;
+}
+
+.problem-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.question-number-label {
+    background: #eff6ff;
+    color: #1d4ed8 !important;
+    border: 1px solid #bfdbfe;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.problem-description {
+    margin: 20px 0;
+    line-height: 1.7;
+}
+
+.problem-description h3 {
+    color: #111827 !important;
+    margin-bottom: 8px;
+    font-size: 19px;
+}
+
+.problem-description p {
+    color: #374151 !important;
+    font-size: 15px;
+}
+
+/* =========================================================
+   SKILLS
+   ========================================================= */
+
+.skill-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.skill-tag {
+    background: #eef2ff !important;
+    color: #3730a3 !important;
+    border: 1px solid #c7d2fe;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   EXAMPLES
+   ========================================================= */
+
+.example-box {
+    background: #f8fafc !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.example-box h3 {
+    color: #111827 !important;
+    margin-top: 0;
+}
+
+.example-box p {
+    color: #374151 !important;
+    margin: 8px 0;
+}
+
+.example-box strong {
+    color: #111827 !important;
+}
+
+.example-box hr {
+    border: none;
+    border-top: 1px solid #d1d5db;
+    margin: 14px 0;
+}
+
+/* =========================================================
+   LANGUAGE SELECTOR
+   ========================================================= */
+
+.language-section {
+    margin-top: 24px;
+}
+
+.language-section label {
+    display: block;
+    color: #111827 !important;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.language-select {
+    width: 220px;
+    padding: 10px 12px;
+    border: 1px solid #9ca3af;
+    border-radius: 7px;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.language-note {
+    margin-top: 7px;
+    color: #6b7280 !important;
+    font-size: 12px;
+}
+
+/* =========================================================
+   EDITOR
+   ========================================================= */
+
+.editor-container {
+    margin-top: 24px;
+}
+
+.editor-header {
+    background: #1f2937 !important;
+    color: #ffffff !important;
+    padding: 11px 16px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.editor-header span {
+    color: #ffffff !important;
+}
+
+.editor-language {
+    color: #d1d5db !important;
+    font-size: 13px;
+}
+
+.code-editor {
+    width: 100%;
+    min-height: 380px;
+    resize: vertical;
+    box-sizing: border-box;
+
+    background: #111827 !important;
+    color: #f9fafb !important;
+
+    border: none;
+    border-radius: 0 0 8px 8px;
+
+    padding: 18px;
+
+    font-family: Consolas, Monaco, "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+
+    outline: none;
+}
+
+.code-editor:focus {
+    box-shadow: inset 0 0 0 2px #2563eb;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.run-button,
+.submit-button,
+.reset-button {
+    border: none;
+    padding: 11px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.run-button {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+.run-button:hover {
+    background: #1d4ed8 !important;
+}
+
+.submit-button {
+    background: #16a34a !important;
+    color: #ffffff !important;
+}
+
+.submit-button:hover {
+    background: #15803d !important;
+}
+
+.reset-button {
+    background: #ffffff !important;
+    color: #dc2626 !important;
+    border: 1px solid #fecaca;
+}
+
+.reset-button:hover {
+    background: #fef2f2 !important;
+}
+
+.run-button:disabled,
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   OUTPUT
+   ========================================================= */
+
+.output-container {
+    margin-top: 22px;
+}
+
+.output-container h3,
+.test-results h3 {
+    color: #111827 !important;
+    margin-bottom: 10px;
+}
+
+.output-box {
+    background: #111827 !important;
+    color: #f9fafb !important;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    font-family: Consolas, Monaco, "Courier New", monospace;
+    font-size: 14px;
+    border: 1px solid #374151;
+}
+
+/* =========================================================
+   TEST RESULTS
+   ========================================================= */
+
+.test-results {
+    margin-top: 20px;
+}
+
+.test-case {
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 8px;
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+    border: 1px solid #e5e7eb;
+}
+
+.test-case * {
+    color: #111827 !important;
+}
+
+.test-pass {
+    border-left: 5px solid #16a34a;
+    background: #f0fdf4 !important;
+}
+
+.test-fail {
+    border-left: 5px solid #dc2626;
+    background: #fef2f2 !important;
+}
+
+.result-icon {
+    font-weight: 700;
+}
+
+.score-box {
+    margin-top: 12px;
+    padding: 15px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+}
+
+.score-box strong {
+    color: #1d4ed8 !important;
+    font-size: 20px;
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    gap: 10px;
+}
+
+.nav-button {
+    padding: 10px 20px;
+    border: 1px solid #d1d5db;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.nav-button:hover {
+    background: #f3f4f6 !important;
+}
+
+.nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   COMPLETION MESSAGE
+   ========================================================= */
+
+.completion-message {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 8px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #166534 !important;
+    font-weight: 600;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .problem-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* ...your existing CSS... */
+
+    .nav-button {
+        width: 100%;
+    }
+}
+/* =========================================================
+   ASSESSMENT TERMINATED SCREEN
+   ========================================================= */
+
+#terminationScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 999999;
+}
+
+.termination-box {
+    background: #ffffff;
+
+    width: 90%;
+    max-width: 500px;
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.termination-icon {
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+
+.termination-box h1 {
+    color: #dc2626 !important;
+    margin-bottom: 15px;
+}
+
+.termination-box p {
+    color: #555 !important;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.termination-box button {
+    margin-top: 25px;
+
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.termination-box button:hover {
+    background: #1d4ed8;
+}
+
+</style>
+
+
+<div class="coding-page">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="coding-header">
+
+        <h1>💻 Coding Assessment</h1>
+
+        <p>
+            Solve programming problems and demonstrate your
+            problem-solving skills.
+        </p>
+
+        <div class="assessment-info">
+
+            <div class="info-box">
+                📝 Problems:
+                <strong id="totalQuestions">
+                    {{ questions|length }}
+                </strong>
+            </div>
+
+            <div class="info-box">
+                💻 Language:
+                <strong id="currentLanguageText">
+                    Python
+                </strong>
+            </div>
+
+            <div class="info-box">
+                📊 Solved:
+                <strong id="headerSolved">
+                    0
+                </strong>
+            </div>
+
+            <div class="info-box">
+                🎯 Score:
+                <strong id="headerScore">
+                    0%
+                </strong>
+            </div>
+
+            <div class="info-box">
+                ⏱️ Time:
+                <strong id="timer">
+                    30:00
+                </strong>
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-section">
+
+            <div class="progress-top">
+
+                <span class="progress-title">
+                    Assessment Progress
+                </span>
+
+                <span
+                    class="progress-text"
+                    id="progressText"
+                >
+                    0 / {{ questions|length }} solved
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN LAYOUT
+         ===================================================== -->
+
+    <div class="coding-layout">
+
+
+        <!-- =================================================
+             SIDEBAR
+             ================================================= -->
+
+        <div class="problem-sidebar">
+
+            <h3>Problems</h3>
+
+
+            <!-- SUMMARY -->
+
+            <div class="sidebar-summary">
+
+                <div class="summary-box">
+
+                    <span
+                        class="summary-number"
+                        id="attemptedCount"
+                    >
+                        0
+                    </span>
+
+                    <span class="summary-label">
+                        Attempted
+                    </span>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <span
+                        class="summary-number"
+                        id="solvedCount"
+                    >
+                        0
+                    </span>
+
+                    <span class="summary-label">
+                        Solved
+                    </span>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <span
+                        class="summary-number"
+                        id="remainingCount"
+                    >
+                        {{ questions|length }}
+                    </span>
+
+                    <span class="summary-label">
+                        Remaining
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROBLEM LIST -->
+
+            <div class="problem-list">
+
+                {% for question in questions %}
+
+                <div
+                    class="problem-item {% if loop.first %}active{% endif %}"
+                    id="problem-item-{{ question.id }}"
+                    onclick="showProblem({{ question.id }})"
+                >
+
+                    <span class="problem-number">
+
+                        {{ loop.index }}.
+                        {{ question.title }}
+
+                    </span>
+
+                    <span
+                        class="problem-status"
+                        id="status-{{ question.id }}"
+                    >
+                        ○
+                    </span>
+
+
+                    <div
+                        class="
+                        difficulty
+                        {% if question.difficulty == 'Easy' %}
+                            easy
+                        {% elif question.difficulty == 'Medium' %}
+                            medium
+                        {% else %}
+                            hard
+                        {% endif %}
+                        "
+                    >
+                        {{ question.difficulty }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- LANGUAGE PROGRESS -->
+
+            <div class="language-progress">
+
+                <h4>
+                    Language Progress
+                </h4>
+
+
+                <!-- Python -->
+
+                <div class="language-row">
+
+                    <div class="language-row-top">
+
+                        <span class="language-name">
+                            🐍 Python
+                        </span>
+
+                        <span
+                            class="language-score"
+                            id="pythonProgressText"
+                        >
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="language-mini-bar">
+
+                        <div
+                            class="language-mini-fill"
+                            id="pythonProgress"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Java -->
+
+                <div class="language-row">
+
+                    <div class="language-row-top">
+
+                        <span class="language-name">
+                            ☕ Java
+                        </span>
+
+                        <span
+                            class="language-score"
+                            id="javaProgressText"
+                        >
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="language-mini-bar">
+
+                        <div
+                            class="language-mini-fill"
+                            id="javaProgress"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- C -->
+
+                <div class="language-row">
+
+                    <div class="language-row-top">
+
+                        <span class="language-name">
+                            ⚙️ C
+                        </span>
+
+                        <span
+                            class="language-score"
+                            id="cProgressText"
+                        >
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="language-mini-bar">
+
+                        <div
+                            class="language-mini-fill"
+                            id="cProgress"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- C++ -->
+
+                <div class="language-row">
+
+                    <div class="language-row-top">
+
+                        <span class="language-name">
+                            💻 C++
+                        </span>
+
+                        <span
+                            class="language-score"
+                            id="cppProgressText"
+                        >
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="language-mini-bar">
+
+                        <div
+                            class="language-mini-fill"
+                            id="cppProgress"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="reset-button"
+                    style="width:100%; margin-top:8px;"
+                    onclick="resetProgress()"
+                >
+                    ↻ Reset Progress
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             RIGHT SIDE
+             ================================================= -->
+
+        <div>
+
+
+            {% for question in questions %}
+
+            <div
+                class="problem-area problem-content"
+                id="problem-{{ question.id }}"
+                style="{% if not loop.first %}display:none;{% endif %}"
+            >
+
+                <!-- QUESTION NUMBER -->
+
+                <div class="problem-meta">
+
+                    <span class="question-number-label">
+                        Question {{ loop.index }} of {{ questions|length }}
+                    </span>
+
+                </div>
+
+
+                <!-- TITLE -->
+
+                <h2 class="problem-title">
+                    {{ question.title }}
+                </h2>
+
+
+                <!-- DIFFICULTY -->
+
+                <div class="problem-meta">
+
+                    <strong>
+                        Difficulty:
+                    </strong>
+
+                    <span
+                        class="
+                        {% if question.difficulty == 'Easy' %}
+                            easy
+                        {% elif question.difficulty == 'Medium' %}
+                            medium
+                        {% else %}
+                            hard
+                        {% endif %}
+                        "
+                    >
+                        {{ question.difficulty }}
+                    </span>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="problem-description">
+
+                    <h3>
+                        Problem
+                    </h3>
+
+                    <p>
+                        {{ question.description }}
+                    </p>
+
+                </div>
+
+
+                <!-- SKILLS -->
+
+                {% if question.skills %}
+
+                <div class="skill-tags">
+
+                    {% for skill in question.skills %}
+
+                    <span class="skill-tag">
+                        {{ skill }}
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- EXAMPLES -->
+
+                {% if question.test_cases %}
+
+                <div class="example-box">
+
+                    <h3>
+                        🧪 Examples
+                    </h3>
+
+                    {% for test in question.test_cases[:2] %}
+
+                    <p>
+                        <strong>
+                            Input:
+                        </strong>
+
+                        {{ test.input }}
+                    </p>
+
+                    <p>
+                        <strong>
+                            Expected Output:
+                        </strong>
+
+                        {{ test.expected }}
+                    </p>
+
+                    {% if not loop.last %}
+
+                    <hr>
+
+                    {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- LANGUAGE -->
+
+                <div class="language-section">
+
+                    <label
+                        for="language-{{ question.id }}"
+                    >
+                        💻 Select Programming Language
+                    </label>
+
+                    <select
+                        id="language-{{ question.id }}"
+                        class="language-select"
+                        onchange="changeLanguage({{ question.id }})"
+                    >
+
+                        <option value="python">
+                            Python 3
+                        </option>
+
+                        <option value="java">
+                            Java
+                        </option>
+
+                        <option value="c">
+                            C
+                        </option>
+
+                        <option value="cpp">
+                            C++
+                        </option>
+
+                    </select>
+
+                    <div class="language-note">
+                        Python execution is currently enabled.
+                        Java, C and C++ compiler support will be added next.
+                    </div>
+
+                </div>
+
+
+                <!-- EDITOR -->
+
+                <div class="editor-container">
+
+                    <div class="editor-header">
+
+                        <span>
+                            📝 Code Editor
+                        </span>
+
+                        <span
+                            class="editor-language"
+                            id="editor-language-{{ question.id }}"
+                        >
+                            Python 3
+                        </span>
+
+                    </div>
+
+
+                    <textarea
+                        id="code-{{ question.id }}"
+                        class="code-editor"
+                        spellcheck="false"
+                    >{{ question.starter_code }}</textarea>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-row">
+
+                    <button
+                        type="button"
+                        class="run-button"
+                        id="run-button-{{ question.id }}"
+                        onclick="runCode({{ question.id }})"
+                    >
+                        ▶ Run Code
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="submit-button"
+                        id="submit-button-{{ question.id }}"
+                        onclick="submitCode({{ question.id }})"
+                    >
+                        ✓ Submit
+                    </button>
+
+                </div>
+
+
+                <!-- OUTPUT -->
+
+                <div class="output-container">
+
+                    <h3>
+                        📤 Output
+                    </h3>
+
+                    <pre
+                        id="output-{{ question.id }}"
+                        class="output-box"
+                    >Click "Run Code" to test your solution.</pre>
+
+                </div>
+
+
+                <!-- TEST RESULTS -->
+
+                <div class="test-results">
+
+                    <h3>
+                        🧪 Test Results
+                    </h3>
+
+                    <div
+                        id="tests-{{ question.id }}"
+                    >
+                        Run your code to see test results.
+                    </div>
+
+                </div>
+
+
+                <!-- COMPLETION -->
+
+                <div
+                    id="completion-{{ question.id }}"
+                    class="completion-message"
+                >
+                    ✅ This problem has been solved successfully.
+                </div>
+
+
+                <!-- NAVIGATION -->
+
+                <div class="navigation-buttons">
+
+                    <button
+                        type="button"
+                        class="nav-button"
+                        onclick="previousProblem({{ question.id }})"
+                    >
+                        ← Previous
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="nav-button"
+                        onclick="nextProblem({{ question.id }})"
+                    >
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   JAVASCRIPT
+   ========================================================= */
+
+const TOTAL_QUESTIONS =
+    {{ questions|length }};
+
+let currentQuestionId =
+    {% if questions %}
+        {{ questions[0].id }}
+    {% else %}
+        null
+    {% endif %};
+
+let questionLanguages = {};
+
+let questionCodes = {};
+
+
+/* =========================================================
+   INITIALIZE
+   ========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadProgress();
+
+        updateNavigationButtons();
+
+    }
+);
+
+
+/* =========================================================
+   SHOW PROBLEM
+   ========================================================= */
+
+function showProblem(questionId) {
+
+    questionId =
+        Number(questionId);
+
+    currentQuestionId =
+        questionId;
+
+
+    const problems =
+        document.querySelectorAll(
+            ".problem-content"
+        );
+
+
+    problems.forEach(
+        function(problem) {
+
+            problem.style.display =
+                "none";
+
+        }
+    );
+
+
+    const selected =
+        document.getElementById(
+            "problem-" + questionId
+        );
+
+
+    if (selected) {
+
+        selected.style.display =
+            "block";
+
+    }
+
+
+    const items =
+        document.querySelectorAll(
+            ".problem-item"
+        );
+
+
+    items.forEach(
+        function(item) {
+
+            item.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    const selectedItem =
+        document.getElementById(
+            "problem-item-" + questionId
+        );
+
+
+    if (selectedItem) {
+
+        selectedItem.classList.add(
+            "active"
+        );
+
+    }
+
+
+    updateNavigationButtons();
+
+}
+
+
+/* =========================================================
+   SAVE CURRENT CODE
+   ========================================================= */
+
+function saveCurrentCode(questionId) {
+
+    const codeBox =
+        document.getElementById(
+            "code-" + questionId
+        );
+
+    if (codeBox) {
+
+        questionCodes[questionId] =
+            codeBox.value;
+
+    }
+
+}
+
+
+/* =========================================================
+   RUN CODE
+   ========================================================= */
+
+async function runCode(questionId) {
+
+    const codeBox =
+        document.getElementById(
+            "code-" + questionId
+        );
+
+    const outputBox =
+        document.getElementById(
+            "output-" + questionId
+        );
+
+    const testBox =
+        document.getElementById(
+            "tests-" + questionId
+        );
+
+    const languageSelect =
+        document.getElementById(
+            "language-" + questionId
+        );
+
+    const runButton =
+        document.getElementById(
+            "run-button-" + questionId
+        );
+
+
+    if (!codeBox || !outputBox || !testBox) {
+
+        alert(
+            "Coding area not found."
+        );
+
+        return;
+
+    }
+
+
+    const code =
+        codeBox.value.trim();
+
+
+    const language =
+        languageSelect
+            ? languageSelect.value
+            : "python";
+
+
+    if (!code) {
+
+        outputBox.textContent =
+            "Please write some code first.";
+
+        return;
+
+    }
+
+
+    /*
+    ---------------------------------------------------------
+    Language support
+    ---------------------------------------------------------
+    */
+
+    if (language !== "python") {
+
+        outputBox.textContent =
+            "⚠️ " +
+            language.toUpperCase() +
+            " execution is not enabled yet.\n\n" +
+            "Python execution is currently available.";
+
+        testBox.innerHTML =
+            `
+            <div class="test-case test-fail">
+                ⚠️ ${language.toUpperCase()}
+                compiler support is not enabled yet.
+            </div>
+            `;
+
+        return;
+
+    }
+
+
+    saveCurrentCode(
+        questionId
+    );
+
+
+    if (runButton) {
+
+        runButton.disabled =
+            true;
+
+        runButton.textContent =
+            "⏳ Running...";
+
+    }
+
+
+    outputBox.textContent =
+        "⏳ Running your code...";
+
+
+    testBox.innerHTML =
+        "⏳ Running test cases...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/coding/run",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            question_id:
+                                questionId,
+
+                            code:
+                                code,
+
+                            language:
+                                language
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Coding API response:",
+            data
+        );
+
+
+        if (data.success) {
+
+            outputBox.textContent =
+                "Passed: " +
+                data.passed +
+                "/" +
+                data.total +
+                "\n\nScore: " +
+                data.percentage +
+                "%";
+
+
+            renderTestResults(
+                questionId,
+                data.results
+            );
+
+        }
+
+        else {
+
+            outputBox.textContent =
+                "❌ Error:\n\n" +
+                (
+                    data.error ||
+                    "Unknown error"
+                );
+
+
+            testBox.innerHTML =
+                `
+                <div class="test-case test-fail">
+                    ❌ ${escapeHtml(
+                        data.error ||
+                        "Code execution failed"
+                    )}
+                </div>
+                `;
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Coding API error:",
+            error
+        );
+
+
+        outputBox.textContent =
+            "❌ Unable to run code.\n\n" +
+            error.message;
+
+
+        testBox.innerHTML =
+            `
+            <div class="test-case test-fail">
+                ❌ Server connection failed.
+            </div>
+            `;
+
+    }
+
+    finally {
+
+        if (runButton) {
+
+            runButton.disabled =
+                false;
+
+            runButton.textContent =
+                "▶ Run Code";
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   SUBMIT CODE
+   ========================================================= */
+
+async function submitCode(questionId) {
+
+    const codeBox =
+        document.getElementById(
+            "code-" + questionId
+        );
+
+    const outputBox =
+        document.getElementById(
+            "output-" + questionId
+        );
+
+    const languageSelect =
+        document.getElementById(
+            "language-" + questionId
+        );
+
+    const submitButton =
+        document.getElementById(
+            "submit-button-" + questionId
+        );
+
+
+    if (!codeBox) {
+
+        return;
+
+    }
+
+
+    const code =
+        codeBox.value.trim();
+
+
+    const language =
+        languageSelect
+            ? languageSelect.value
+            : "python";
+
+
+    if (!code) {
+
+        alert(
+            "Please write your solution first."
+        );
+
+        return;
+
+    }
+
+
+    /*
+    ---------------------------------------------------------
+    Language support
+    ---------------------------------------------------------
+    */
+
+    if (language !== "python") {
+
+        outputBox.textContent =
+            "⚠️ " +
+            language.toUpperCase() +
+            " submission is not enabled yet.\n\n" +
+            "Please select Python 3.";
+
+        return;
+
+    }
+
+
+    if (submitButton) {
+
+        submitButton.disabled =
+            true;
+
+        submitButton.textContent =
+            "⏳ Submitting...";
+
+    }
+
+
+    outputBox.textContent =
+        "⏳ Submitting your solution...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/coding/submit",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            question_id:
+                                questionId,
+
+                            code:
+                                code,
+
+                            language:
+                                language
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Submit response:",
+            data
+        );
+
+
+        if (data.success) {
+
+            outputBox.textContent =
+                "Submission completed.\n\n" +
+                "Passed: " +
+                data.passed +
+                "/" +
+                data.total +
+                "\n" +
+                "Score: " +
+                data.percentage +
+                "%\n" +
+                "Overall Coding Score: " +
+                data.overall_score +
+                "%";
+
+
+            renderTestResults(
+                questionId,
+                data.results
+            );
+
+
+            /*
+            -------------------------------------------------
+            Mark attempted
+            -------------------------------------------------
+            */
+
+            markAttempted(
+                questionId
+            );
+
+
+            /*
+            -------------------------------------------------
+            Mark solved
+            -------------------------------------------------
+            */
+
+            if (data.solved) {
+
+                markSolved(
+                    questionId
+                );
+
+                const completion =
+                    document.getElementById(
+                        "completion-" +
+                        questionId
+                    );
+
+                if (completion) {
+
+                    completion.style.display =
+                        "block";
+
+                }
+
+                alert(
+                    "✅ Problem solved successfully!\n\n" +
+                    "Score: " +
+                    data.percentage +
+                    "%"
+                );
+
+            }
+
+            else {
+
+                alert(
+                    "Submission completed.\n\n" +
+                    "Score: " +
+                    data.percentage +
+                    "%\n\n" +
+                    "Some test cases still need to pass."
+                );
+
+            }
+
+
+            updateProgressUI(
+                data
+            );
+
+        }
+
+        else {
+
+            outputBox.textContent =
+                "❌ Submission error:\n\n" +
+                (
+                    data.error ||
+                    "Unknown error"
+                );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Submit error:",
+            error
+        );
+
+
+        outputBox.textContent =
+            "❌ Unable to submit code.\n\n" +
+            error.message;
+
+    }
+
+    finally {
+
+        if (submitButton) {
+
+            submitButton.disabled =
+                false;
+
+            submitButton.textContent =
+                "✓ Submit";
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   RENDER TEST RESULTS
+   ========================================================= */
+
+function renderTestResults(
+    questionId,
+    results
+) {
+
+    const testBox =
+        document.getElementById(
+            "tests-" + questionId
+        );
+
+
+    if (!testBox) {
+
+        return;
+
+    }
+
+
+    if (!results || !results.length) {
+
+        testBox.innerHTML =
+            `
+            <div class="test-case">
+                No test results available.
+            </div>
+            `;
+
+        return;
+
+    }
+
+
+    let html = "";
+
+
+    results.forEach(
+        function(result) {
+
+            const passed =
+                result.passed === true;
+
+
+            const expected =
+                escapeHtml(
+                    String(
+                        result.expected
+                    )
+                );
+
+
+            const actual =
+                result.actual === null ||
+                result.actual === undefined
+                    ? "No output"
+                    : escapeHtml(
+                        String(
+                            result.actual
+                        )
+                    );
+
+
+            const message =
+                escapeHtml(
+                    String(
+                        result.message ||
+                        ""
+                    )
+                );
+
+
+            html +=
+                `
+                <div
+                    class="test-case ${
+                        passed
+                            ? "test-pass"
+                            : "test-fail"
+                    }"
+                >
+
+                    <div>
+
+                        <strong>
+                            ${
+                                passed
+                                    ? "✅"
+                                    : "❌"
+                            }
+
+                            Test Case
+                            ${result.test_case}
+                        </strong>
+
+                    </div>
+
+                    <div>
+                        <strong>
+                            Expected:
+                        </strong>
+
+                        ${expected}
+                    </div>
+
+                    <div>
+                        <strong>
+                            Actual:
+                        </strong>
+
+                        ${actual}
+                    </div>
+
+                    <div>
+                        ${message}
+                    </div>
+
+                </div>
+                `;
+
+        }
+    );
+
+
+    testBox.innerHTML =
+        html;
+
+}
+
+
+/* =========================================================
+   MARK ATTEMPTED
+   ========================================================= */
+
+function markAttempted(
+    questionId
+) {
+
+    const item =
+        document.getElementById(
+            "problem-item-" +
+            questionId
+        );
+
+
+    if (item) {
+
+        item.classList.add(
+            "attempted"
+        );
+
+    }
+
+
+    const status =
+        document.getElementById(
+            "status-" +
+            questionId
+        );
+
+
+    if (
+        status &&
+        !status.classList.contains(
+            "solved-status"
+        )
+    ) {
+
+        status.textContent =
+            "●";
+
+        status.classList.add(
+            "attempted-status"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   MARK SOLVED
+   ========================================================= */
+
+function markSolved(
+    questionId
+) {
+
+    const item =
+        document.getElementById(
+            "problem-item-" +
+            questionId
+        );
+
+
+    if (item) {
+
+        item.classList.add(
+            "solved"
+        );
+
+        item.classList.remove(
+            "attempted"
+        );
+
+    }
+
+
+    const status =
+        document.getElementById(
+            "status-" +
+            questionId
+        );
+
+
+    if (status) {
+
+        status.textContent =
+            "✓";
+
+        status.classList.remove(
+            "attempted-status"
+        );
+
+        status.classList.add(
+            "solved-status"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   UPDATE PROGRESS UI
+   ========================================================= */
+
+function updateProgressUI(
+    data
+) {
+
+    const attempted =
+        Number(
+            data.attempted_count || 0
+        );
+
+
+    const solved =
+        Number(
+            data.solved_count || 0
+        );
+
+
+    const remaining =
+        Number(
+            data.remaining_count ??
+            Math.max(
+                TOTAL_QUESTIONS -
+                attempted,
+                0
+            )
+        );
+
+
+    const score =
+        Number(
+            data.overall_score || 0
+        );
+
+
+    document.getElementById(
+        "attemptedCount"
+    ).textContent =
+        attempted;
+
+
+    document.getElementById(
+        "solvedCount"
+    ).textContent =
+        solved;
+
+
+    document.getElementById(
+        "remainingCount"
+    ).textContent =
+        remaining;
+
+
+    document.getElementById(
+        "headerSolved"
+    ).textContent =
+        solved;
+
+
+    document.getElementById(
+        "headerScore"
+    ).textContent =
+        score + "%";
+
+
+    document.getElementById(
+        "progressText"
+    ).textContent =
+        solved +
+        " / " +
+        TOTAL_QUESTIONS +
+        " solved";
+
+
+    const percentage =
+        TOTAL_QUESTIONS > 0
+            ? (
+                solved /
+                TOTAL_QUESTIONS
+            ) * 100
+            : 0;
+
+
+    document.getElementById(
+        "progressFill"
+    ).style.width =
+        percentage + "%";
+
+
+    /*
+    ---------------------------------------------------------
+    Language progress
+    ---------------------------------------------------------
+    */
+
+    if (data.languages) {
+
+        updateLanguageProgress(
+            data.languages
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   LOAD PROGRESS
+   ========================================================= */
+
+async function loadProgress() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/coding/progress"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            return;
+
+        }
+
+
+        /*
+        -----------------------------------------------------
+        Update summary
+        -----------------------------------------------------
+        */
+
+        document.getElementById(
+            "attemptedCount"
+        ).textContent =
+            data.attempted;
+
+
+        document.getElementById(
+            "solvedCount"
+        ).textContent =
+            data.solved;
+
+
+        document.getElementById(
+            "remainingCount"
+        ).textContent =
+            data.remaining;
+
+
+        document.getElementById(
+            "headerSolved"
+        ).textContent =
+            data.solved;
+
+
+        document.getElementById(
+            "headerScore"
+        ).textContent =
+            data.overall_score +
+            "%";
+
+
+        document.getElementById(
+            "progressText"
+        ).textContent =
+            data.solved +
+            " / " +
+            TOTAL_QUESTIONS +
+            " solved";
+
+
+        const percentage =
+            TOTAL_QUESTIONS > 0
+                ? (
+                    data.solved /
+                    TOTAL_QUESTIONS
+                ) * 100
+                : 0;
+
+
+        document.getElementById(
+            "progressFill"
+        ).style.width =
+            percentage + "%";
+
+
+        /*
+        -----------------------------------------------------
+        Mark solved questions
+        -----------------------------------------------------
+        */
+
+        if (data.solved_ids) {
+
+            data.solved_ids.forEach(
+                function(id) {
+
+                    markSolved(id);
+
+                }
+            );
+
+        }
+
+
+        /*
+        -----------------------------------------------------
+        Mark attempted questions
+        -----------------------------------------------------
+        */
+
+        if (data.attempted_ids) {
+
+            data.attempted_ids.forEach(
+                function(id) {
+
+                    markAttempted(id);
+
+                }
+            );
+
+        }
+
+
+        /*
+        -----------------------------------------------------
+        Language progress
+        -----------------------------------------------------
+        */
+
+        if (data.languages) {
+
+            updateLanguageProgress(
+                data.languages
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.log(
+            "Progress loading error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   LANGUAGE PROGRESS
+   ========================================================= */
+
+function updateLanguageProgress(
+    languages
+) {
+
+    const languageMap = {
+
+        python: {
+            bar: "pythonProgress",
+            text: "pythonProgressText"
+        },
+
+        java: {
+            bar: "javaProgress",
+            text: "javaProgressText"
+        },
+
+        c: {
+            bar: "cProgress",
+            text: "cProgressText"
+        },
+
+        cpp: {
+            bar: "cppProgress",
+            text: "cppProgressText"
+        }
+
+    };
+
+
+    Object.keys(
+        languageMap
+    ).forEach(
+        function(language) {
+
+            const info =
+                languageMap[language];
+
+
+            const data =
+                languages[language];
+
+
+            const score =
+                data
+                    ? Number(
+                        data.score || 0
+                    )
+                    : 0;
+
+
+            const bar =
+                document.getElementById(
+                    info.bar
+                );
+
+
+            const text =
+                document.getElementById(
+                    info.text
+                );
+
+
+            if (bar) {
+
+                bar.style.width =
+                    score + "%";
+
+            }
+
+
+            if (text) {
+
+                text.textContent =
+                    score + "%";
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CHANGE LANGUAGE
+   ========================================================= */
+
+function changeLanguage(
+    questionId
+) {
+
+    const select =
+        document.getElementById(
+            "language-" +
+            questionId
+        );
+
+
+    const editor =
+        document.getElementById(
+            "code-" +
+            questionId
+        );
+
+
+    const languageLabel =
+        document.getElementById(
+            "editor-language-" +
+            questionId
+        );
+
+
+    if (!select) {
+
+        return;
+
+    }
+
+
+    const language =
+        select.value;
+
+
+    /*
+    ---------------------------------------------------------
+    Save current code
+    ---------------------------------------------------------
+    */
+
+    if (editor) {
+
+        questionCodes[questionId] =
+            editor.value;
+
+    }
+
+
+    /*
+    ---------------------------------------------------------
+    Language labels
+    ---------------------------------------------------------
+    */
+
+    const labels = {
+
+        python: "Python 3",
+
+        java: "Java",
+
+        c: "C",
+
+        cpp: "C++"
+
+    };
+
+
+    if (languageLabel) {
+
+        languageLabel.textContent =
+            labels[language];
+
+    }
+
+
+    document.getElementById(
+        "currentLanguageText"
+    ).textContent =
+        labels[language];
+
+
+    /*
+    ---------------------------------------------------------
+    Non-Python warning
+    ---------------------------------------------------------
+    */
+
+    if (language !== "python") {
+
+        if (editor) {
+
+            editor.style.opacity =
+                "0.75";
+
+        }
+
+        const outputBox =
+            document.getElementById(
+                "output-" +
+                questionId
+            );
+
+
+        if (outputBox) {
+
+            outputBox.textContent =
+                "⚠️ " +
+                labels[language] +
+                " compiler support is not enabled yet.\n\n" +
+                "Please select Python 3 to run this problem.";
+
+        }
+
+        return;
+
+    }
+
+
+    /*
+    ---------------------------------------------------------
+    Python selected
+    ---------------------------------------------------------
+    */
+
+    if (editor) {
+
+        editor.style.opacity =
+            "1";
+
+    }
+
+
+    if (
+        questionCodes[questionId]
+    ) {
+
+        editor.value =
+            questionCodes[questionId];
+
+    }
+
+}
+
+
+/* =========================================================
+   NEXT PROBLEM
+   ========================================================= */
+
+function nextProblem(
+    questionId
+) {
+
+    const items =
+        document.querySelectorAll(
+            ".problem-item"
+        );
+
+
+    let currentIndex =
+        -1;
+
+
+    items.forEach(
+        function(item, index) {
+
+            if (
+                item.id ===
+                "problem-item-" +
+                questionId
+            ) {
+
+                currentIndex =
+                    index;
+
+            }
+
+        }
+    );
+
+
+    if (
+        currentIndex >= 0 &&
+        currentIndex <
+        items.length - 1
+    ) {
+
+        const nextItem =
+            items[
+                currentIndex + 1
+            ];
+
+
+        const nextId =
+            nextItem.id.replace(
+                "problem-item-",
+                ""
+            );
+
+
+        showProblem(
+            nextId
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   PREVIOUS PROBLEM
+   ========================================================= */
+
+function previousProblem(
+    questionId
+) {
+
+    const items =
+        document.querySelectorAll(
+            ".problem-item"
+        );
+
+
+    let currentIndex =
+        -1;
+
+
+    items.forEach(
+        function(item, index) {
+
+            if (
+                item.id ===
+                "problem-item-" +
+                questionId
+            ) {
+
+                currentIndex =
+                    index;
+
+            }
+
+        }
+    );
+
+
+    if (currentIndex > 0) {
+
+        const previousItem =
+            items[
+                currentIndex - 1
+            ];
+
+
+        const previousId =
+            previousItem.id.replace(
+                "problem-item-",
+                ""
+            );
+
+
+        showProblem(
+            previousId
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   UPDATE NAVIGATION BUTTONS
+   ========================================================= */
+
+function updateNavigationButtons() {
+
+    const items =
+        document.querySelectorAll(
+            ".problem-item"
+        );
+
+
+    if (!items.length) {
+
+        return;
+
+    }
+
+
+    let currentIndex =
+        -1;
+
+
+    items.forEach(
+        function(item, index) {
+
+            if (
+                item.id ===
+                "problem-item-" +
+                currentQuestionId
+            ) {
+
+                currentIndex =
+                    index;
+
+            }
+
+        }
+    );
+
+
+    const currentProblem =
+        document.getElementById(
+            "problem-" +
+            currentQuestionId
+        );
+
+
+    if (!currentProblem) {
+
+        return;
+
+    }
+
+
+    const buttons =
+        currentProblem.querySelectorAll(
+            ".nav-button"
+        );
+
+
+    if (buttons.length >= 2) {
+
+        buttons[0].disabled =
+            currentIndex <= 0;
+
+        buttons[1].disabled =
+            currentIndex >=
+            items.length - 1;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESET PROGRESS
+   ========================================================= */
+
+async function resetProgress() {
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to reset your coding assessment progress?"
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/coding/reset-progress",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    }
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (data.success) {
+
+            location.reload();
+
+        }
+
+        else {
+
+            alert(
+                data.error ||
+                "Unable to reset progress."
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        alert(
+            "Unable to reset progress."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+   ========================================================= */
+
+function escapeHtml(
+    value
+) {
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =========================================================
+   ASSESSMENT TIMER
+   ========================================================= */
+
+let remainingSeconds =
+    30 * 60;
+
+
+const timerElement =
+    document.getElementById(
+        "timer"
+    );
+
+
+const timerInterval =
+    setInterval(
+        function() {
+
+            const minutes =
+                Math.floor(
+                    remainingSeconds /
+                    60
+                );
+
+
+            const seconds =
+                remainingSeconds %
+                60;
+
+
+            if (timerElement) {
+
+                timerElement.textContent =
+                    String(
+                        minutes
+                    ).padStart(
+                        2,
+                        "0"
+                    ) +
+                    ":" +
+                    String(
+                        seconds
+                    ).padStart(
+                        2,
+                        "0"
+                    );
+
+            }
+
+
+            if (
+                remainingSeconds <= 0
+            ) {
+
+                clearInterval(
+                    timerInterval
+                );
+
+
+                alert(
+                    "⏰ Assessment time is over."
+                );
+
+
+                return;
+
+            }
+
+
+            remainingSeconds--;
+
+        },
+        1000
+    );
+
+
+/* =========================================================
+   SAVE CODE BEFORE LEAVING PAGE
+   ========================================================= */
+
+window.addEventListener(
+    "beforeunload",
+    function() {
+
+        if (
+            currentQuestionId
+        ) {
+
+            saveCurrentCode(
+                currentQuestionId
+            );
+
+        }
+
+    }
+);
+
+/* =========================================================
+   ANTI-CHEATING PROTECTION
+   ========================================================= */
+
+(function () {
+
+    /* Prevent this protection from being initialized twice */
+    if (window.__careerPortalAntiCheatLoaded) {
+        return;
+    }
+
+    window.__careerPortalAntiCheatLoaded = true;
+
+
+    /* -----------------------------------------------------
+       VARIABLES
+       ----------------------------------------------------- */
+
+    let violations = 0;
+    const MAX_VIOLATIONS = 3;
+
+    let terminated = false;
+    let lastViolation = 0;
+
+
+    /* -----------------------------------------------------
+       RECORD VIOLATION
+       ----------------------------------------------------- */
+
+    function violation(reason) {
+
+        if (terminated) {
+            return;
+        }
+
+        const now = Date.now();
+
+        /*
+         * Ignore duplicate events occurring within
+         * 1.5 seconds.
+         */
+        if (now - lastViolation < 1500) {
+            return;
+        }
+
+        lastViolation = now;
+
+        violations++;
+
+
+        if (violations >= MAX_VIOLATIONS) {
+
+            terminate();
+
+            return;
+        }
+
+
+        alert(
+            "⚠️ Anti-Cheating Warning " +
+            violations +
+            "/3\n\n" +
+            reason +
+            "\n\n" +
+            "Please do not repeat this action."
+        );
+
+    }
+
+
+    /* -----------------------------------------------------
+       TERMINATE ASSESSMENT
+       ----------------------------------------------------- */
+
+    function terminate() {
+
+        if (terminated) {
+            return;
+        }
+
+        terminated = true;
+
+
+        /* Stop assessment timer */
+        if (
+            typeof timerInterval !== "undefined"
+        ) {
+            clearInterval(timerInterval);
+        }
+
+
+        /* Disable coding controls */
+        document.querySelectorAll(
+            ".coding-page button, " +
+            ".coding-page textarea, " +
+            ".coding-page input, " +
+            ".coding-page select"
+        ).forEach(function (element) {
+
+            element.disabled = true;
+
+        });
+
+
+        /* Create termination overlay */
+        const screen =
+            document.createElement("div");
+
+        screen.id =
+            "terminationScreen";
+
+
+        screen.innerHTML = `
+            <div class="termination-box">
+
+                <div class="termination-icon">
+                    🚫
+                </div>
+
+                <h1>
+                    Assessment Terminated
+                </h1>
+
+                <p>
+                    You have exceeded the maximum
+                    number of anti-cheating violations.
+                </p>
+
+                <p>
+                    Your coding assessment has been
+                    terminated.
+                </p>
+
+                <button
+                    type="button"
+                    id="closeTerminationButton">
+                    Close
+                </button>
+
+            </div>
+        `;
+
+
+        document.body.appendChild(screen);
+
+
+        /* Close only the overlay */
+        const closeButton =
+            document.getElementById(
+                "closeTerminationButton"
+            );
+
+
+        if (closeButton) {
+
+            closeButton.addEventListener(
+                "click",
+                function () {
+
+                    screen.remove();
+
+                }
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       KEYBOARD PROTECTION
+       ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (terminated) {
+                return;
+            }
+
+
+            const key =
+                event.key.toLowerCase();
+
+
+            /* ---------------------------------------------
+               CTRL + C
+               --------------------------------------------- */
+
+            if (
+                event.ctrlKey &&
+                !event.shiftKey &&
+                key === "c"
+            ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                violation(
+                    "Copying code is not allowed during the assessment."
+                );
+
+                return;
+            }
+
+
+            /* ---------------------------------------------
+               CTRL + V
+               --------------------------------------------- */
+
+            if (
+                event.ctrlKey &&
+                !event.shiftKey &&
+                key === "v"
+            ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                violation(
+                    "Pasting code is not allowed during the assessment."
+                );
+
+                return;
+            }
+
+
+            /* ---------------------------------------------
+               CTRL + X
+               --------------------------------------------- */
+
+            if (
+                event.ctrlKey &&
+                !event.shiftKey &&
+                key === "x"
+            ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                violation(
+                    "Cutting code is not allowed during the assessment."
+                );
+
+                return;
+            }
+
+
+            /* ---------------------------------------------
+               CTRL + U
+               --------------------------------------------- */
+
+            if (
+                event.ctrlKey &&
+                key === "u"
+            ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                violation(
+                    "Viewing page source is not allowed."
+                );
+
+                return;
+            }
+
+
+            /* ---------------------------------------------
+               F12
+               --------------------------------------------- */
+
+            if (event.key === "F12") {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                violation(
+                    "Developer tools are not allowed."
+                );
+
+                return;
+            }
+
+
+            /* ---------------------------------------------
+               CTRL + SHIFT + I
+               --------------------------------------------- */
+
+            if (
+                event.ctrlKey &&
+                event.shiftKey &&
+                key === "i"
+            ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                violation(
+                    "Developer tools are not allowed."
+                );
+
+                return;
+            }
+
+
+            /* ---------------------------------------------
+               CTRL + SHIFT + J
+               --------------------------------------------- */
+
+            if (
+                event.ctrlKey &&
+                event.shiftKey &&
+                key === "j"
+            ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                violation(
+                    "Developer console is not allowed."
+                );
+
+                return;
+            }
+
+
+            /* ---------------------------------------------
+               CTRL + SHIFT + C
+               --------------------------------------------- */
+
+            if (
+                event.ctrlKey &&
+                event.shiftKey &&
+                key === "c"
+            ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                violation(
+                    "Developer inspection is not allowed."
+                );
+
+                return;
+            }
+
+        },
+        true
+    );
+
+
+    /* =====================================================
+       RIGHT CLICK PROTECTION
+       ===================================================== */
+
+    document.addEventListener(
+        "contextmenu",
+        function (event) {
+
+            if (terminated) {
+                return;
+            }
+
+
+            if (
+                !event.target.closest(
+                    ".coding-page"
+                )
+            ) {
+                return;
+            }
+
+
+            event.preventDefault();
+
+            event.stopImmediatePropagation();
+
+
+            violation(
+                "Right-click is not allowed during the assessment."
+            );
+
+        },
+        true
+    );
+
+
+    /* =====================================================
+       TAB SWITCH PROTECTION
+       ===================================================== */
+
+    document.addEventListener(
+        "visibilitychange",
+        function () {
+
+            if (terminated) {
+                return;
+            }
+
+
+            if (document.hidden) {
+
+                violation(
+                    "Leaving the assessment window is not allowed."
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       MOUSE COPY/CUT/PASTE PROTECTION
+       ===================================================== */
+
+    document.addEventListener(
+        "copy",
+        function (event) {
+
+            if (terminated) {
+                return;
+            }
+
+
+            /*
+             * Do not count the copy event again.
+             * Ctrl+C is already handled by keydown.
+             */
+            if (
+                event.target.closest(
+                    ".code-editor"
+                )
+            ) {
+
+                event.preventDefault();
+
+            }
+
+        },
+        true
+    );
+
+
+    document.addEventListener(
+        "cut",
+        function (event) {
+
+            if (terminated) {
+                return;
+            }
+
+
+            /*
+             * Do not count again.
+             * Ctrl+X is already handled by keydown.
+             */
+            if (
+                event.target.closest(
+                    ".code-editor"
+                )
+            ) {
+
+                event.preventDefault();
+
+            }
+
+        },
+        true
+    );
+
+
+    document.addEventListener(
+        "paste",
+        function (event) {
+
+            if (terminated) {
+                return;
+            }
+
+
+            /*
+             * Do not count again.
+             * Ctrl+V is already handled by keydown.
+             */
+            if (
+                event.target.closest(
+                    ".code-editor"
+                )
+            ) {
+
+                event.preventDefault();
+
+            }
+
+        },
+        true
+    );
+
+
+})();
+
+
+
+
+</script>
+
+{% endblock %}

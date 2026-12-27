@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}Resume - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+
+    <h1>{{ student.full_name or "Student Resume" }}</h1>
+
+    <p>
+        <strong>Email:</strong>
+        {{ student.email or "Not specified" }}
+    </p>
+
+    {% if student.phone %}
+    <p>
+        <strong>Phone:</strong>
+        {{ student.phone }}
+    </p>
+    {% endif %}
+
+</div>
+
+
+<div class="dashboard-section">
+
+    <h2>Education</h2>
+
+    {% if student.college %}
+    <p>
+        <strong>College:</strong>
+        {{ student.college }}
+    </p>
+    {% endif %}
+
+    {% if student.branch %}
+    <p>
+        <strong>Branch:</strong>
+        {{ student.branch }}
+    </p>
+    {% endif %}
+
+    {% if student.year %}
+    <p>
+        <strong>Year:</strong>
+        {{ student.year }}
+    </p>
+    {% endif %}
+
+    {% if student.education %}
+    <p>
+        <strong>Education:</strong>
+        {{ student.education }}
+    </p>
+    {% endif %}
+
+</div>
+
+
+<div class="dashboard-section">
+
+    <h2>Career Information</h2>
+
+    <p>
+        <strong>Career Goal:</strong>
+        {{ student.career_goal or "Not specified" }}
+    </p>
+
+    <p>
+        <strong>Desired Role:</strong>
+        {{ student.desired_role or "Not specified" }}
+    </p>
+
+    {% if student.interests %}
+    <p>
+        <strong>Interests:</strong>
+        {{ student.interests }}
+    </p>
+    {% endif %}
+
+</div>
+
+
+<div class="dashboard-section">
+
+    <h2>Verified Skills</h2>
+
+    {% if verified %}
+
+        {% for skill, score in verified.items() %}
+
+            <p>
+                <strong>{{ skill }}</strong>:
+                {{ score or 0 }}%
+
+                {% if (score or 0) >= 75 %}
+                    <span class="badge green">Strong</span>
+                {% elif (score or 0) >= 50 %}
+                    <span class="badge amber">Average</span>
+                {% else %}
+                    <span class="badge red">Needs Improvement</span>
+                {% endif %}
+            </p>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No verified skills yet.</p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="dashboard-section">
+
+    <h2>Self-Declared Skills</h2>
+
+    {% if self_declared %}
+
+        {% for skill in self_declared %}
+
+            <span class="badge">
+                {{ skill }}
+            </span>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No self-declared skills added.</p>
+
+    {% endif %}
+
+</div>
+
+
+{% if student.projects %}
+
+<div class="dashboard-section">
+
+    <h2>Projects</h2>
+
+    <p>
+        {{ student.projects }}
+    </p>
+
+</div>
+
+{% endif %}
+
+
+{% if student.certifications %}
+
+<div class="dashboard-section">
+
+    <h2>Certifications</h2>
+
+    <p>
+        {{ student.certifications }}
+    </p>
+
+</div>
+
+{% endif %}
+
+
+{% if student.bio %}
+
+<div class="dashboard-section">
+
+    <h2>About Me</h2>
+
+    <p>
+        {{ student.bio }}
+    </p>
+
+</div>
+
+{% endif %}
+
+
+<div class="dashboard-section">
+
+    <h2>Career Summary</h2>
+
+    <p>
+        This resume is generated from your CareerPortal profile,
+        verified skills, education and career information.
+    </p>
+
+    <p>
+        <strong>Generated on:</strong>
+        {{ generated_on }}
+    </p>
+
+</div>
+
+{% endblock %}

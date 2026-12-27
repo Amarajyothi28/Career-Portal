@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Skill Test - {{ skill }}{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/testing.css') }}" />
+{% endblock %}
+{% block content %}
+<h2>Skill Test: {{ skill }}</h2>
+<div id="test-container">
+    <div id="timer">Time left: <span id="timer-count">10:00</span></div>
+    <div id="question-count">Question 1 of {{ questions|length }}</div>
+    <div id="question-text"></div>
+    <div id="options-container"></div>
+    <div class="nav-buttons">
+        <button id="prev-btn" disabled>Previous</button>
+        <button id="next-btn">Next</button>
+        <button id="submit-btn" style="display:none;">Submit Test</button>
+    </div>
+</div>
+
+<div id="submit-confirmation" class="modal" style="display:none;">
+  <div class="modal-content">
+    <p>Are you sure you want to submit the test?</p>
+    <button id="confirm-submit">Yes, Submit</button>
+    <button id="cancel-submit">Cancel</button>
+  </div>
+</div>
+{% endblock %}
+{% block js %}
+<script>
+const questions = {{ questions|tojson }};
+const totalQuestions = questions.length;
+let currentQuestion = 0;
+let answers = new Array(totalQuestions).fill(null);
+let timerDuration = 10 * 60; // 10 minutes in seconds
+let timerInterval;
+
+const questionTextEl = document.getElementById("question-text");
+const optionsContainer = document.getElementById("options-container");
+const questionCountEl = document.getElementById("question-count");
+const timerCountEl = document.getElementById("timer-count");
+const prevBtn = document.getElementById("prev-btn");
+const nextBtn = document.getElementById("next-btn");
+const submitBtn = document.getElementById("submit-btn");
+const submitModal = document.getElementById("submit-confirmation");
+const confirmSubmitBtn = document.getElementById("confirm-submit");
+const cancelSubmitBtn = document.getElementById("cancel-submit");
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        if(timerDuration <= 0) {
+            clearInterval(timerInterval);
+            alert("Time's up! Submitting test...");
+            submitTest();
+        } else {
+            timerDuration--;
+            let m = Math.floor(timerDuration / 60);
+            let s = timerDuration % 60;
+            timerCountEl.textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        }
+    }, 1000);
+}
+
+function renderQuestion() {
+    const q = questions[currentQuestion];
+    questionCountEl.textContent = `Question ${currentQuestion+1} of ${totalQuestions}`;
+    questionTextEl.textContent = q.q;
+
+    optionsContainer.innerHTML = "";
+    q.options.forEach((opt, idx) => {
+        const optionBtn = document.createElement("button");
+        optionBtn.textContent = opt;
+        optionBtn.classList.add("option-button");
+        if (answers[currentQuestion] === idx) {
+            optionBtn.classList.add("selected");
+        }
+        optionBtn.onclick = () => {
+            answers[currentQuestion] = idx;
+            document.querySelectorAll(".option-button").forEach(b => b.classList.remove("selected"));
+            optionBtn.classList.add("selected");
+        };
+        optionsContainer.appendChild(optionBtn);
+    });
+
+    prevBtn.disabled = currentQuestion === 0;
+    nextBtn.style.display = (currentQuestion < totalQuestions - 1) ? "inline-block" : "none";
+    submitBtn.style.display = (currentQuestion === totalQuestions -1) ? "inline-block" : "none";
+
+    if({{ is_simulated|tojson }}) {
+        document.getElementById("timer").style.display = "none";
+    }
+}
+
+prevBtn.onclick = () => {
+    if(currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+    }
+};
+nextBtn.onclick = () => {
+    if(currentQuestion < totalQuestions -1) {
+        currentQuestion++;
+        renderQuestion();
+    }
+};
+submitBtn.onclick = () => {
+    submitModal.style.display = "block";
+};
+
+confirmSubmitBtn.onclick = () => {
+    submitModal.style.display = "none";
+    submitTest();
+};
+
+cancelSubmitBtn.onclick = () => {
+    submitModal.style.display = "none";
+};
+
+function submitTest() {
+    fetch("{{ url_for('api_skill_test_submit') }}", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({skill: "{{ skill }}", answers})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if(data.success) {
+            window.location.href = "{{ url_for('skill_results') }}";
+        } else {
+            alert("Error submitting test.");
+        }
+    });
+}
+
+window.onload = () => {
+    renderQuestion();
+    if(!{{ is_simulated|tojson }}) startTimer();
+};
+</script>
+{% endblock %}

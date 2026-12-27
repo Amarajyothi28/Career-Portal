@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Company Profile - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+    <h1>Company Profile</h1>
+
+    <p>
+        <strong>Company Name:</strong>
+        {{ company.company_name or "Not specified" }}
+    </p>
+
+    {% if company.email %}
+        <p>
+            <strong>Email:</strong>
+            {{ company.email }}
+        </p>
+    {% endif %}
+
+    {% if company.phone %}
+        <p>
+            <strong>Phone:</strong>
+            {{ company.phone }}
+        </p>
+    {% endif %}
+
+    {% if company.website %}
+        <p>
+            <strong>Website:</strong>
+            {{ company.website }}
+        </p>
+    {% endif %}
+
+    {% if company.industry %}
+        <p>
+            <strong>Industry:</strong>
+            {{ company.industry }}
+        </p>
+    {% endif %}
+
+    {% if company.description %}
+        <p>
+            <strong>About Company:</strong>
+        </p>
+        <p>{{ company.description }}</p>
+    {% endif %}
+</div>
+
+{% endblock %}

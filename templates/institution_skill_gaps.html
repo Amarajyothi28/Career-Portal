@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Institution Skill Gaps - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+    <h1>⚠️ Student Skill Gap Analysis</h1>
+    <p>
+        Identify skills where students need additional training
+        and improvement.
+    </p>
+</div>
+
+<div class="dashboard-section">
+
+    <h2>📊 Skill Gap Summary</h2>
+
+    {% if gap_summary %}
+
+        {% for item in gap_summary %}
+
+            <div class="dashboard-section">
+
+                {% if item is mapping %}
+
+                    <h3>{{ item.get("skill", "Skill") }}</h3>
+
+                    <p>
+                        <strong>Current Score:</strong>
+                        {{ item.get("current_score", 0) }}%
+                    </p>
+
+                    <p>
+                        <strong>Required Score:</strong>
+                        {{ item.get("required_score", 0) }}%
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ item.get("status", "Needs Improvement") }}
+                    </p>
+
+                {% else %}
+
+                    <h3>{{ item }}</h3>
+
+                    <p>
+                        This skill requires improvement.
+                    </p>
+
+                    <span class="badge red">
+                        Needs Improvement
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            🎉 No major skill gaps found.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="dashboard-section">
+
+    <h2>💡 Recommended Action</h2>
+
+    <ul>
+        <li>Identify students with weak skills.</li>
+        <li>Provide targeted learning resources.</li>
+        <li>Conduct additional assessments.</li>
+        <li>Track student improvement.</li>
+        <li>Recommend internships after skill improvement.</li>
+    </ul>
+
+</div>
+
+{% endblock %}

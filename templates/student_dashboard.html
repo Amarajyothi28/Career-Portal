@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}" />
+{% endblock %}
+{% block content %}
+<div class="dashboard-cards">
+    <div class="card green">
+        <h3>Profile Completion</h3>
+        <div class="progress-bar">
+          <div class="progress" style="width: {{ student.profile_completion() }}%;">{{ student.profile_completion() }}%</div>
+        </div>
+    </div>
+    <div class="card blue">
+        <h3>Overall Verified Skill %</h3>
+        <p class="score">{{ avg_score }}%</p>
+    </div>
+    <div class="card green">
+        <h3>Career Readiness %</h3>
+        <p class="score">
+          {% set readiness = 0 %}
+          {% if student.desired_role %}
+            {% set analysis = compute_gap_analysis(student, student.desired_role) %}
+            {{ analysis.readiness if analysis else 0 }}%
+          {% else %}
+            0%
+          {% endif %}
+        </p>
+    </div>
+    <div class="card amber">
+        <h3>Skills Assessed</h3>
+        <p>{{ verified|length }}</p>
+    </div>
+    <div class="card blue">
+        <h3>Applications</h3>
+        <p>{{ applications }}</p>
+    </div>
+    <div class="card green">
+        <h3>Shortlisted</h3>
+        <p>{{ shortlisted }}</p>
+    </div>
+</div>
+
+<div class="dashboard-section">
+    <h2>Verified Skill Progress</h2>
+
+    <div class="skill-badges">
+        {% for skill in skills %}
+            {% set score = verified.get(skill) %}
+
+            <span class="badge {% if (score or 0) >= 75 %}green{% elif (score or 0) >= 50 %}amber{% else %}red{% endif %}">
+                {{ skill }} - {{ score or 'N/A' }}%
+            </span>
+
+        {% endfor %}
+    </div>
+</div>
+
+<div class="dashboard-section">
+    <h2>Skill Gaps</h2>
+    {% if student.desired_role %}
+        {% set gap = compute_gap_analysis(student, student.desired_role) %}
+        {% if gap %}
+            <table class="skill-gap-table">
+                <thead><tr><th>Skill</th><th>Required</th><th>Your Score</th><th>Gap</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for r in gap.results %}
+                <tr class="{% if r.status == 'Meets Requirement' %}green{% elif 'Major' in r.status %}red{% else %}amber{% endif %}">
+                    <td>{{ r.skill }}</td>
+                    <td>{{ r.required }}%</td>
+                    <td>{{ r.student }}%</td>
+                    <td>{{ r.gap }}%</td>
+                    <td>{{ r.status }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No data available for skill gap.</p>
+        {% endif %}
+    {% else %}
+        <p>Please set a desired role in your profile to view skill gaps.</p>
+    {% endif %}
+</div>
+
+<div class="dashboard-section">
+    <h2>Recommended Learning & Recent Assessments</h2>
+    <p>Check the Learning page for courses tailored to your skill gaps and recent assessments.</p>
+</div>
+
+<div class="dashboard-section">
+    <h2>Recommended Internships</h2>
+    <p>Visit the Internships page to explore matching opportunities.</p>
+</div>
+
+{% endblock %}
+{% block js %}
+<script src="{{ url_for('static', filename='js/student.js') }}"></script>
+{% endblock %}

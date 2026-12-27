@@ -1,0 +1,151 @@
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: var(--navy-lite);
+  padding: 1.25rem;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--white);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.card .score {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 18px;
+  background: #12345a;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.progress {
+  height: 100%;
+  background: var(--green);
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+  border-radius: 10px;
+}
+
+.skill-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: default;
+}
+
+.badge.green {
+  background: var(--green);
+  color: black;
+}
+
+.badge.amber {
+  background: var(--amber);
+  color: black;
+}
+
+.badge.red {
+  background: var(--red);
+  color: white;
+}
+
+.dashboard-section {
+  background: var(--navy-lite);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+}
+
+.skill-gap-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: white;
+}
+
+.skill-gap-table th,
+.skill-gap-table td {
+  border: 1px solid var(--navy);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.skill-gap-table tr.green {
+  background: #204d20aa;
+}
+
+.skill-gap-table tr.amber {
+  background: #665c0088;
+}
+
+.skill-gap-table tr.red {
+  background: #6d2020bb;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  border: none;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.btn-primary {
+  background-color: var(--blue-accent);
+  border: none;
+  color: white;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background-color: #1962cc;
+}
+
+.success-message {
+  margin-top: 1rem;
+  background: var(--green);
+  color: black;
+  font-weight: 700;
+  padding: 1rem 1.5rem;
+  border-radius: 6px;
+  text-align: center;
+}

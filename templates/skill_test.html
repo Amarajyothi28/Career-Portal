@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Skill Test{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/testing.css') }}" />
+{% endblock %}
+{% block content %}
+<h2>Choose Skill to Test</h2>
+<div class="categories">
+    {% for cat in categories %}
+    <section class="category-group">
+        <h3>{{ cat.group }}</h3>
+        <div class="skills-list">
+            {% for skill in cat.skills %}
+            <a href="{{ url_for('skill_test_take', skill=skill) }}" class="skill-card {% if verified.get(skill, 0) >= 75 %}green{% elif verified.get(skill, 0) >= 40 %}amber{% else %}red{% endif %}">
+                <div class="skill-name">{{ skill }}</div>
+                <div class="skill-score">{{ verified.get(skill, 'N/A') }}%</div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endfor %}
+</div>
+{% endblock %}

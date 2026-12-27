@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+.vscode/
+database/
+database copy/
+static copy/
+templates copy/
+__pycache__ copy/
+*_backup.py
+* copy.py

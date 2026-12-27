@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Results - CareerPortal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-section">
+
+    <h1>My Skill Results</h1>
+
+    <h2>Overall Performance</h2>
+
+    <p>
+        Overall Score: {{ overall or 0 }}%
+    </p>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Verified Skills</h2>
+
+    {% if verified %}
+
+        {% for skill, score in verified.items() %}
+
+            <p>
+                <strong>{{ skill }}</strong> :
+                {{ score or 0 }}%
+            </p>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No skill results available yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
