@@ -1069,6 +1069,11 @@ def run_coding_code():
 # App bootstrap
 # ---------------------------------------------------------------------------
 
+
+# ---------------------------------------------------------------------------
+# App bootstrap
+# ---------------------------------------------------------------------------
+
 def init_db():
     with app.app_context():
         db.create_all()
@@ -1077,8 +1082,11 @@ def init_db():
             seed_all()
 
 
+# Initialize database when the app starts
+init_db()
+
+
 if __name__ == "__main__":
-    init_db()
     port = int(os.environ.get("PORT", 5000))
     print(f"\nCareerPortal running at http://127.0.0.1:{port}\n")
     app.run(debug=True, host="0.0.0.0", port=port)
